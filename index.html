@@ -236,6 +236,67 @@
   .link:hover .arr{transform:translateX(4px);}
   .link .arr{transition:transform .25s var(--ease);}
 
+  /* ---------- CASE STUDY ---------- */
+  .case-grid{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:clamp(28px, 4vw, 56px); align-items:start;}
+  .case-chart{background:var(--card); border-radius:28px; padding:clamp(24px, 3vw, 38px); box-shadow:0 1px 0 var(--line), 0 30px 60px -44px rgba(20,20,22,.4);}
+  .bar-row{display:grid; grid-template-columns:64px 1fr 64px; align-items:center; gap:14px; margin-bottom:14px;}
+  .bar-lbl{font-size:14px; font-weight:600; color:var(--dim);}
+  .bar{height:38px; border-radius:10px; background:var(--paper-2); overflow:hidden;}
+  .bar i{display:block; height:100%; border-radius:10px; background:#b9c3e6; transform-origin:0 50%; transform:scaleX(0); transition:transform 1.4s var(--ease) .2s;}
+  .bar i.hi{background:var(--accent); transition-delay:.45s;}
+  .case-chart.in .bar i{transform:scaleX(var(--v));}
+  .bar-row b{font-size:clamp(24px, 2.6vw, 32px); font-weight:800; letter-spacing:-.03em; text-align:right;}
+  .bar-note{font-size:14px; color:var(--dim); margin-top:4px;}
+  .case-kpis{margin-top:26px; padding-top:22px; border-top:1px solid var(--line); display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  .case-kpis b{display:block; font-size:clamp(20px, 2vw, 26px); font-weight:800; letter-spacing:-.025em;}
+  .case-kpis span{display:block; margin-top:4px; font-size:14px; color:var(--dim); line-height:1.4;}
+  .case-steps{display:grid; gap:26px; padding-top:6px;}
+  .cs span{font-size:13px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent);}
+  .cs p{margin-top:8px; font-size:17px; color:var(--ink-2);}
+
+  /* ---------- WHAT I BRING ---------- */
+  .bring-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px;}
+  .bring-card{background:var(--card); border-radius:24px; padding:28px 26px 30px; box-shadow:0 1px 0 var(--line); display:flex; flex-direction:column; gap:12px;}
+  .bring-card h3{font-size:20px; font-weight:800; letter-spacing:-.02em;}
+  .bring-card p{color:var(--dim); font-size:16px; flex:1;}
+  .fits span{display:inline-block; font-size:12.5px; font-weight:700; padding:5px 11px; border-radius:999px; background:color-mix(in srgb, var(--accent) 10%, transparent); color:var(--accent);}
+
+  /* ---------- CONTACT chips + cards ---------- */
+  .chips-lede{margin-top:42px; font-size:14px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--night-dim);}
+  .chips{margin-top:14px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;}
+  .chip-btn{display:inline-flex; align-items:center; gap:8px; font:inherit; font-size:15px; font-weight:600; color:#f4f2ec; background:var(--night-2); border:0; border-radius:999px; padding:10px 16px 10px 12px; cursor:pointer; box-shadow:inset 0 0 0 1px var(--night-line); transition:background .2s, box-shadow .2s;}
+  .chip-btn:hover, .chip-btn[aria-expanded="true"]{background:#22252c; box-shadow:inset 0 0 0 1px #3a3e48;}
+  .chip-btn:focus-visible, .pc-actions a:focus-visible, .pc-actions button:focus-visible, .pc-close:focus-visible{outline:2px solid var(--accent-2); outline-offset:3px;}
+  .chip-btn svg{width:18px; height:18px;}
+  .li-mark{display:inline-grid; place-items:center; width:18px; height:18px; border-radius:4px; background:#0a66c2; color:#fff; font-size:12px; font-weight:800; letter-spacing:-.02em;}
+
+  .pcard{position:fixed; z-index:90; width:320px; border-radius:18px; background:#fff; color:var(--ink); text-align:left; overflow:hidden;
+    box-shadow:0 0 0 1px rgba(20,20,22,.08), 0 24px 60px -18px rgba(0,0,0,.45);
+    opacity:0; transform:translateY(8px) scale(.98); transition:opacity .22s var(--ease), transform .22s var(--ease);}
+  .pcard.open{opacity:1; transform:none;}
+  .pc-band{height:76px; background:var(--band, linear-gradient(120deg, #cfd8ee, #8ea0c9)); position:relative;}
+  .pc-ic{position:absolute; top:12px; right:12px; width:28px; height:28px; border-radius:7px; display:grid; place-items:center; background:#fff; color:var(--ink);}
+  .pc-ic svg{width:17px; height:17px;}
+  .pc-ic .li-mark{width:28px; height:28px; border-radius:7px; font-size:16px;}
+  .pc-close{position:absolute; top:10px; left:12px; width:28px; height:28px; border-radius:50%; border:0; background:rgba(255,255,255,.75); color:var(--ink); font-size:18px; line-height:1; cursor:pointer; display:none;}
+  .pc-body{padding:0 20px 20px;}
+  .pc-av{width:64px; height:64px; margin-top:-34px; border-radius:50%; background:var(--ink); color:#f4f2ec; display:grid; place-items:center; font-weight:800; font-size:20px; letter-spacing:.02em; box-shadow:0 0 0 4px #fff; position:relative;}
+  .pc-body h4{margin-top:10px; font-size:18px; font-weight:800; letter-spacing:-.015em;}
+  .pc-role{margin-top:2px; font-size:14.5px; color:var(--ink-2);}
+  .pc-meta{margin-top:4px; font-size:13.5px; color:#66645d; word-break:break-word;}
+  .pc-actions{margin-top:14px; display:flex; gap:8px; flex-wrap:wrap;}
+  .pc-actions a, .pc-actions button{font:inherit; font-size:14px; font-weight:700; border-radius:999px; padding:8px 16px; cursor:pointer; border:0; transition:background .2s, color .2s;}
+  .pc-actions .p{background:var(--accent); color:#fff;}
+  .pc-actions .p:hover{background:#2443b0;}
+  .pc-actions .s{background:#fff; color:var(--accent); box-shadow:inset 0 0 0 1.5px var(--accent);}
+  .pc-actions .s:hover{background:color-mix(in srgb, var(--accent) 8%, #fff);}
+  .pc-backdrop{position:fixed; inset:0; z-index:85; background:rgba(10,10,12,.45);}
+  @media (max-width: 700px){
+    .pcard{left:12px !important; right:12px; top:auto !important; bottom:12px; width:auto; transform:translateY(24px);}
+    .pcard.open{transform:none;}
+    .pc-close{display:block;}
+  }
+
   /* ---------- CESTA AI showcase: three screens assemble as you scroll ---------- */
   .cesta{display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:clamp(36px, 5vw, 72px); align-items:center;
     background:var(--card); border-radius:32px; padding:clamp(28px, 4vw, 56px); box-shadow:0 1px 0 var(--line), 0 30px 60px -44px rgba(20,20,22,.4);
@@ -341,6 +402,9 @@
     .shot-desk{width:94%; left:0; right:auto; top:0;}
     .shot-phone{width:30%; right:0; bottom:0; border-radius:20px; padding:4px;}
     .shot-phone img{border-radius:16px;}
+    .case-grid{grid-template-columns:1fr;}
+    .case-kpis{grid-template-columns:1fr; gap:12px;}
+    .bring-grid{grid-template-columns:1fr;}
     .proj-wide{flex-direction:column;}
     .proj-wide .proj-art{flex:none; aspect-ratio:16/10; min-height:0;}
   }
@@ -374,7 +438,10 @@
     .typed{max-width:30ch; border-right:0;}
     .src .tick{transform:scale(1);}
     .shot{opacity:1; transform:none;}
+    .bar i{transform:scaleX(var(--v));}
+    .pcard{transform:none;}
   }
+  @media (min-width: 901px) and (max-width: 1100px){ .bring-grid{grid-template-columns:repeat(2,1fr);} }
 </style>
 </head>
 <body>
@@ -390,7 +457,7 @@
       <a href="#journey">Journey</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a class="pill" href="mailto:michelsolrey@gmail.com">Email me</a>
+    <a class="pill" href="#contact">Let's talk</a>
   </div>
 </header>
 
@@ -410,7 +477,7 @@
         </p>
         <div class="hero-actions">
           <a class="btn primary" href="#urbalens">See Urbalens <span class="arr">→</span></a>
-          <a class="btn ghost" href="#journey">My journey</a>
+          <a class="btn ghost" href="assets/CV-Michel-Soler-Reyes.pdf" download="CV-Michel-Soler-Reyes.pdf">Download CV <span class="arr">↓</span></a>
         </div>
       </div>
       <div class="scroll-cue" aria-hidden="true">Scroll<i></i></div>
@@ -433,6 +500,68 @@
         <div class="big-stat" data-step="3"><div class="num" data-prefix="&lt;" data-count="1" data-suffix="%">&lt;1%</div><div class="lbl"><b>monthly churn</b>, through proactive account management.</div></div>
       </div>
       <div class="rail" aria-hidden="true"><div class="wrap"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div></div>
+    </div>
+  </section>
+
+  <!-- CASE STUDY -->
+  <section class="block case" id="case">
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow" data-reveal>Case study · Permut AI</div>
+        <h2 class="title" data-reveal style="--d:.08s">From 36% to 83% of conversations <span class="serif">resolved by AI, in four weeks.</span></h2>
+        <p class="lede" data-reveal style="--d:.16s">Rollout of Permut's AI customer-service agent for a Spanish fashion brand that sells online and in its own stores. I led the deployment and the analysis.</p>
+      </div>
+      <div class="case-grid">
+        <div class="case-chart" data-reveal aria-label="Share of conversations resolved by the AI agent: 36% in week one, 83% in week five.">
+          <div class="bar-row"><span class="bar-lbl">Week 1</span><span class="bar"><i style="--v:.36"></i></span><b>36%</b></div>
+          <div class="bar-row"><span class="bar-lbl">Week 5</span><span class="bar"><i class="hi" style="--v:.83"></i></span><b>83%</b></div>
+          <p class="bar-note">Conversations resolved without a human agent.</p>
+          <div class="case-kpis">
+            <div><b>~190 h</b><span>of agent time saved in 5 weeks</span></div>
+            <div><b>16% → 3%</b><span>order-tracking dead ends</span></div>
+            <div><b>59%</b><span>of conversations outside office hours, now answered</span></div>
+          </div>
+        </div>
+        <div class="case-steps">
+          <div class="cs" data-reveal style="--d:.05s"><span>The challenge</span><p>Most messages were about orders, shipping, returns and sizes, and more than half arrived outside office hours.</p></div>
+          <div class="cs" data-reveal style="--d:.12s"><span>What I did</span><p>Launched on WhatsApp, then the web widget. Shipped order lookup, guided returns and a size advisor, quick-reply buttons and page context, so the agent knows which product the customer is looking at.</p></div>
+          <div class="cs" data-reveal style="--d:.19s"><span>How I found the next fixes</span><p>Read a sample of the unresolved conversations, grouped them by root cause and split the plan: what the brand provides (data, policies) and what we fix in the agent.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT I BRING -->
+  <section class="block bring" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow" data-reveal>What I bring</div>
+        <h2 class="title" data-reveal style="--d:.08s">Customer, product and business, <span class="serif">in one person.</span></h2>
+        <p class="lede" data-reveal style="--d:.16s">I sit between the customer, the AI product and the P&amp;L: I can run the relationship, build the integration and defend the numbers.</p>
+      </div>
+      <div class="bring-grid">
+        <article class="bring-card" data-reveal>
+          <h3>Customer leadership</h3>
+          <p>Built a CX department from zero and scaled it from 10 to 100+ brands with under 1% churn. Proactive account management, performance reviews, escalations.</p>
+          <div class="fits"><span>Head of CX</span></div>
+        </article>
+        <article class="bring-card" data-reveal style="--d:.08s">
+          <h3>Hands-on AI deployment</h3>
+          <p>Prompt engineering, tool and API integrations, conversation analysis at scale. I ship my own products with Claude, TypeScript, Next.js and Supabase.</p>
+          <div class="fits"><span>Forward Deployed Engineer</span></div>
+          <a class="link" href="https://github.com/michelsolrey-developer" target="_blank" rel="noopener">See my GitHub <span class="arr">→</span></a>
+        </article>
+        <article class="bring-card" data-reveal style="--d:.16s">
+          <h3>Strategy &amp; business</h3>
+          <p>Promoted to Corporate Strategy Director in 4 months: led an acquisition, the budget and a 4-year strategic plan. Before that, analyzed 200+ startups as an investor.</p>
+          <div class="fits"><span>Deployment Strategist</span></div>
+        </article>
+        <article class="bring-card" data-reveal style="--d:.24s">
+          <h3>Builder, zero to one</h3>
+          <p>I keep shipping on the side: Urbalens, Cesta AI and Mimoso. Discovery, scoping, building and launching, end to end.</p>
+          <div class="fits"><span>All three</span></div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -624,9 +753,16 @@
       <h2 data-reveal="scale">Let's <span class="serif">talk.</span></h2>
       <p class="lede" data-reveal style="--d:.1s">Open to Head of CX, Forward Deployed Engineer and Deployment Strategist roles. Happy to talk about how I deploy AI with customers.</p>
       <div class="contact-row" data-reveal style="--d:.2s">
-        <a class="btn primary" href="mailto:michelsolrey@gmail.com">michelsolrey@gmail.com</a>
-        <a class="btn ghost" href="https://linkedin.com/in/michelsolerreyes" target="_blank" rel="noopener">LinkedIn <span class="arr">→</span></a>
-        <a class="btn ghost" href="tel:+34664796223">+34 664 796 223</a>
+        <a class="btn primary" href="https://calendar.app.google/J8XtzDb8rC8oUycr6" target="_blank" rel="noopener">Book a call <span class="arr">→</span></a>
+        <a class="btn ghost" href="assets/CV-Michel-Soler-Reyes.pdf" download="CV-Michel-Soler-Reyes.pdf">Download CV <span class="arr">↓</span></a>
+      </div>
+      <p class="chips-lede" data-reveal style="--d:.26s">Or reach me directly</p>
+      <div class="chips" data-reveal style="--d:.3s">
+        <button class="chip-btn" type="button" data-card="email" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Email</button>
+        <button class="chip-btn" type="button" data-card="call" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Book a call</button>
+        <button class="chip-btn" type="button" data-card="phone" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4-2 1.4a12 12 0 0 0 6.5 6.5l1.4-2 4 1.4v2.6a2 2 0 0 1-2.1 2A16 16 0 0 1 4.5 5.6a2 2 0 0 1 2.1-2.1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Phone</button>
+        <button class="chip-btn" type="button" data-card="linkedin" aria-haspopup="dialog" aria-expanded="false"><span class="li-mark" aria-hidden="true">in</span>LinkedIn</button>
+        <button class="chip-btn" type="button" data-card="github" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-1.97c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>GitHub</button>
       </div>
     </div>
   </section>
@@ -639,6 +775,20 @@
     <span>michelsolrey@gmail.com</span>
   </div>
 </footer>
+
+<!-- contact card: one shared card, filled per channel -->
+<div class="pc-backdrop" id="pc-backdrop" hidden></div>
+<div class="pcard" id="pcard" role="dialog" aria-modal="false" aria-labelledby="pc-name" hidden>
+  <div class="pc-band"><span class="pc-ic" id="pc-ic" aria-hidden="true"></span></div>
+  <button class="pc-close" type="button" id="pc-close" aria-label="Close">×</button>
+  <div class="pc-body">
+    <div class="pc-av" aria-hidden="true">MS</div>
+    <h4 id="pc-name">Michel Soler Reyes</h4>
+    <p class="pc-role" id="pc-role"></p>
+    <p class="pc-meta" id="pc-meta"></p>
+    <div class="pc-actions" id="pc-actions"></div>
+  </div>
+</div>
 
 <script>
 (() => {
@@ -687,6 +837,87 @@
     };
     requestAnimationFrame(tick);
   };
+
+  /* contact cards: one card per channel, hover on desktop, bottom sheet on phones */
+  const ICON = {
+    email: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    call: '<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    phone: '<svg viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.4 4-2 1.4a12 12 0 0 0 6.5 6.5l1.4-2 4 1.4v2.6a2 2 0 0 1-2.1 2A16 16 0 0 1 4.5 5.6a2 2 0 0 1 2.1-2.1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+    linkedin: '<span class="li-mark">in</span>',
+    github: document.querySelector('[data-card="github"] svg').outerHTML
+  };
+  const CARDS = {
+    email: { band: 'linear-gradient(120deg,#d7def2,#9aaad6)', role: 'Head of CX · FDE · Deployment Strategist', meta: 'michelsolrey@gmail.com',
+      actions: [['a', 'Send email', 'mailto:michelsolrey@gmail.com', 'p'], ['copy', 'Copy address', 'michelsolrey@gmail.com', 's']] },
+    call: { band: 'linear-gradient(120deg,#d4ecdf,#86c3a2)', role: 'Book a call with me', meta: 'Pick a free slot in my Google Calendar.',
+      actions: [['a', 'See available times', 'https://calendar.app.google/J8XtzDb8rC8oUycr6', 'p', true]] },
+    phone: { band: 'linear-gradient(120deg,#f1e2cf,#d9b07a)', role: 'Call me', meta: '+34 664 796 223 · Barcelona (CET)',
+      actions: [['a', 'Call', 'tel:+34664796223', 'p'], ['copy', 'Copy number', '+34 664 796 223', 's']] },
+    linkedin: { band: 'linear-gradient(120deg,#cfe0f2,#6f9ccc)', role: 'CX Founding Team · Permut AI', meta: 'Barcelona · linkedin.com/in/michelsolerreyes',
+      actions: [['a', 'View profile', 'https://linkedin.com/in/michelsolerreyes', 'p', true]] },
+    github: { band: 'linear-gradient(120deg,#d9dade,#55585f)', role: 'Code and side projects', meta: 'github.com/michelsolrey-developer',
+      actions: [['a', 'View GitHub', 'https://github.com/michelsolrey-developer', 'p', true]] }
+  };
+  const card = document.getElementById('pcard'), backdrop = document.getElementById('pc-backdrop');
+  const pcIc = document.getElementById('pc-ic'), pcRole = document.getElementById('pc-role'), pcMeta = document.getElementById('pc-meta'), pcActions = document.getElementById('pc-actions');
+  const isSheet = () => matchMedia('(max-width: 700px)').matches;
+  let current = null, hideTimer = null, showTimer = null;
+
+  const fill = key => {
+    const c = CARDS[key];
+    card.style.setProperty('--band', c.band);
+    pcIc.innerHTML = ICON[key]; pcRole.textContent = c.role; pcMeta.textContent = c.meta;
+    pcActions.innerHTML = '';
+    c.actions.forEach(([kind, label, value, style, external]) => {
+      let el;
+      if (kind === 'a') { el = document.createElement('a'); el.href = value; if (external) { el.target = '_blank'; el.rel = 'noopener'; } }
+      else {
+        el = document.createElement('button'); el.type = 'button';
+        el.addEventListener('click', async () => {
+          try { await navigator.clipboard.writeText(value); el.textContent = 'Copied'; } catch { el.textContent = value; }
+          setTimeout(() => { el.textContent = label; }, 1600);
+        });
+      }
+      el.className = style; el.textContent = label; pcActions.append(el);
+    });
+  };
+  const place = btn => {
+    if (isSheet()) { card.style.left = ''; card.style.top = ''; return; }
+    const r = btn.getBoundingClientRect(), w = card.offsetWidth, h = card.offsetHeight;
+    let left = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), innerWidth - w - 12);
+    let top = r.top - h - 12;
+    if (top < 12) top = r.bottom + 12;
+    card.style.left = left + 'px'; card.style.top = top + 'px';
+  };
+  const open = (btn, focus) => {
+    clearTimeout(hideTimer);
+    if (current && current !== btn) current.setAttribute('aria-expanded', 'false');
+    current = btn; fill(btn.dataset.card);
+    card.hidden = false; card.setAttribute('aria-modal', isSheet() ? 'true' : 'false');
+    backdrop.hidden = !isSheet();
+    place(btn); requestAnimationFrame(() => card.classList.add('open'));
+    btn.setAttribute('aria-expanded', 'true');
+    if (focus) (pcActions.querySelector('a,button') || card).focus();
+  };
+  const close = (returnFocus) => {
+    if (!current) return;
+    card.classList.remove('open'); backdrop.hidden = true;
+    const btn = current; btn.setAttribute('aria-expanded', 'false'); current = null;
+    setTimeout(() => { if (!current) card.hidden = true; }, 220);
+    if (returnFocus) btn.focus();
+  };
+  document.querySelectorAll('[data-card]').forEach(btn => {
+    btn.addEventListener('click', () => (current === btn && !isSheet()) ? close() : open(btn, true));
+    btn.addEventListener('mouseenter', () => { if (isSheet()) return; clearTimeout(hideTimer); showTimer = setTimeout(() => open(btn, false), 120); });
+    btn.addEventListener('mouseleave', () => { clearTimeout(showTimer); if (!isSheet()) hideTimer = setTimeout(close, 220); });
+  });
+  card.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+  card.addEventListener('mouseleave', () => { if (!isSheet()) hideTimer = setTimeout(close, 220); });
+  document.getElementById('pc-close').addEventListener('click', () => close(true));
+  backdrop.addEventListener('click', () => close(true));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && current) close(true); });
+  addEventListener('scroll', () => { if (current && !isSheet()) close(); }, { passive: true });
+  document.addEventListener('click', e => { if (current && !card.contains(e.target) && !e.target.closest('[data-card]')) close(); });
 
   if (reduce) return;
 
