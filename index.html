@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Michel Soler Reyes — Strategy, AI &amp; Founder Projects</title>
+<meta name="description" content="Michel Soler Reyes. Founded the CX department at Permut AI and builds side projects: Mimoso and an AI nutritionist agent integrated with Mercadona." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐾</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f2f0ea;
+    --bg-card:#fbfaf7;
+    --ink:#232320;
+    --ink-dim:#6f6d66;
+    --line:#cfc9ba;
+    --yellow:#d6a92c;
+    --pink:#c94f5f;
+    --green:#3ba876;
+    --blue:#3457c9;
+    --accent:#3457c9;
+    --maxw:960px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'VT323', monospace;
+    font-size:20px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  ::selection{background:var(--accent); color:#fbfaf7;}
+
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+
+  .px{font-family:'Press Start 2P', monospace;}
+
+  /* NAV */
+  header.nav{
+    border-bottom:3px solid var(--ink);
+    background:var(--bg);
+    position:sticky; top:0; z-index:50;
+    padding:16px 0;
+  }
+  header.nav .wrap{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;}
+  .logo{font-size:13px; letter-spacing:0.5px;}
+  .logo .p1{color:var(--ink);}
+  .logo .p2{color:var(--accent);}
+  nav.links{display:flex; gap:22px; font-size:17px; color:var(--ink-dim);}
+  nav.links a:hover{color:var(--accent);}
+  .nav-cta{
+    font-size:12px; padding:10px 14px;
+    background:var(--accent); color:#fbfaf7; border:3px solid var(--ink);
+    box-shadow:4px 4px 0 var(--ink);
+  }
+  .nav-cta:hover{transform:translate(2px,2px); box-shadow:2px 2px 0 var(--ink);}
+
+  /* HERO */
+  .hero{padding:64px 0 56px;}
+  .hero .kicker{
+    font-size:12px; color:var(--accent); margin-bottom:22px;
+    display:inline-block; padding:6px 10px; border:2px solid var(--accent);
+  }
+  h1.hero-title{
+    font-size:clamp(22px, 4.4vw, 38px);
+    line-height:1.55;
+    max-width:820px;
+  }
+  .hero-sub{
+    margin-top:26px; max-width:640px;
+    font-size:22px; color:var(--ink-dim); line-height:1.6;
+  }
+  .hero-actions{margin-top:32px; display:flex; gap:16px; flex-wrap:wrap; align-items:center;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:13px; padding:14px 20px;
+    border:3px solid var(--ink);
+    transition:transform .1s ease, box-shadow .1s ease;
+  }
+  .btn.primary{background:var(--accent); color:#fbfaf7; box-shadow:4px 4px 0 var(--ink);}
+  .btn.ghost{background:var(--bg-card); color:var(--ink); box-shadow:4px 4px 0 var(--line);}
+  .btn:hover{transform:translate(2px,2px); box-shadow:2px 2px 0 var(--ink);}
+
+  .hero-meta{
+    margin-top:60px; display:grid; grid-template-columns:repeat(4,1fr); gap:2px;
+    border:3px solid var(--ink);
+  }
+  .stat{background:var(--bg-card); padding:18px 16px; border-right:2px solid var(--ink);}
+  .stat:last-child{border-right:none;}
+  .stat b{display:block; font-size:22px; color:var(--accent); margin-bottom:6px;}
+  .stat span{font-size:15px; color:var(--ink-dim);}
+
+  /* SECTION SHARED */
+  section{padding:64px 0; border-top:3px dashed var(--line);}
+  .section-head{margin-bottom:40px; max-width:680px;}
+  .eyebrow{font-size:12px; color:var(--blue); margin-bottom:14px;}
+  h2.section-title{font-size:clamp(20px, 3vw, 28px); line-height:1.6;}
+  .section-lede{margin-top:14px; color:var(--ink-dim); font-size:19px; line-height:1.6;}
+
+  /* BELIEFS */
+  .beliefs-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:16px;}
+  .belief{background:var(--bg-card); border:3px solid var(--ink); padding:22px; box-shadow:5px 5px 0 var(--line);}
+  .belief .num{font-size:12px; color:var(--accent); margin-bottom:12px; display:block;}
+  .belief p{font-size:19px; line-height:1.5; color:var(--ink);}
+
+  /* PROJECTS */
+  .project{
+    display:grid; grid-template-columns:280px 1fr; gap:32px; align-items:start;
+    padding:36px 0; border-bottom:3px dashed var(--line);
+  }
+  .project:last-child{border-bottom:none;}
+  .project-visual{
+    aspect-ratio:1/1; border:3px solid var(--ink); box-shadow:6px 6px 0 var(--line);
+    display:flex; align-items:center; justify-content:center;
+    font-size:64px;
+    position:relative;
+  }
+  .project-visual.mimoso{background:var(--pink);}
+  .project-visual.mercadona{background:var(--green);}
+  .mono-tag{
+    position:absolute; top:8px; left:8px; font-size:10px; padding:5px 8px;
+    background:var(--ink); color:var(--bg);
+  }
+
+  .project-eyebrow{font-size:12px; color:var(--blue); margin-bottom:12px;}
+  h3.project-title{font-size:22px; margin-bottom:14px;}
+  .project-desc{color:var(--ink-dim); font-size:19px; line-height:1.6; margin-bottom:18px;}
+  .tag-row{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px;}
+  .tag{font-size:12px; padding:6px 10px; border:2px solid var(--line); color:var(--ink-dim);}
+  .project-link{display:inline-block; font-size:16px; color:var(--accent); border-bottom:2px solid var(--accent); padding-bottom:2px; margin-right:16px;}
+  .project-link:hover{color:var(--ink);}
+
+  /* STORY / CV */
+  .story-intro{max-width:720px; margin-bottom:48px;}
+  .story-intro p{font-size:19px; color:var(--ink-dim); line-height:1.6; margin-top:14px;}
+
+  .timeline{display:flex; flex-direction:column; gap:0;}
+  .tl-item{
+    padding:20px 0 20px 26px; border-left:3px solid var(--line); position:relative;
+  }
+  .tl-item::before{
+    content:'>'; position:absolute; left:-11px; top:22px; color:var(--accent);
+    font-family:'Press Start 2P', monospace; font-size:12px; background:var(--bg); padding:0 2px;
+  }
+  .tl-date{font-size:12px; color:var(--accent); margin-bottom:8px;}
+  .tl-role{font-size:20px; margin-bottom:2px;}
+  .tl-org{font-size:16px; color:var(--ink-dim); margin-bottom:10px;}
+  .tl-body{color:var(--ink-dim); font-size:18px; line-height:1.55; max-width:660px;}
+  .tl-body strong{color:var(--ink);}
+
+  /* CREDENTIALS */
+  .creds-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px;}
+  .cred{background:var(--bg-card); border:2px solid var(--line); padding:16px;}
+  .cred b{display:block; font-size:15px; margin-bottom:6px; color:var(--ink);}
+  .cred span{font-size:15px; color:var(--ink-dim);}
+
+  /* CONTACT */
+  .contact h2{font-size:clamp(24px,4vw,34px); line-height:1.5;}
+  .contact-row{margin-top:32px; display:flex; gap:16px; flex-wrap:wrap;}
+
+  footer{border-top:3px solid var(--ink); padding:24px 0; font-size:15px; color:var(--ink-dim);}
+  footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;}
+
+  @media (max-width: 760px){
+    .beliefs-grid{grid-template-columns:1fr;}
+    .project{grid-template-columns:1fr;}
+    .project-visual{aspect-ratio:16/9;}
+    .hero-meta{grid-template-columns:repeat(2,1fr);}
+    .stat{border-right:none; border-bottom:2px solid var(--ink);}
+    .creds-grid{grid-template-columns:repeat(2,1fr);}
+    nav.links{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo px" href="#top"><span class="p1">MICHEL</span> <span class="p2">SOLER REYES</span></a>
+    <nav class="links">
+      <a href="#projects">Projects</a>
+      <a href="#journey">Journey</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta px" href="mailto:michelsolrey@gmail.com">EMAIL ME</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero wrap" style="border-top:none;">
+    <div class="kicker px">BARCELONA · STRATEGY + AI</div>
+    <h1 class="hero-title px">I build teams and businesses from zero. With numbers to prove it.</h1>
+    <p class="hero-sub">
+      I'm Michel Soler Reyes. I founded the Customer Experience department at Permut AI and scaled it from
+      10 to 100+ brands. In parallel, I've shipped two side projects: a luxury e-commerce for dogs and an
+      AI agent that shops for you on Mercadona. This is what I've built and how I built it.
+    </p>
+    <div class="hero-actions">
+      <a class="btn primary px" href="#projects">SEE PROJECTS</a>
+      <a class="btn ghost px" href="#journey">SEE JOURNEY</a>
+    </div>
+
+    <div class="hero-meta">
+      <div class="stat"><b>10→100+</b><span>brands at Permut AI</span></div>
+      <div class="stat"><b>€500M+</b><span>combined revenue</span></div>
+      <div class="stat"><b>&lt;1%</b><span>monthly churn</span></div>
+      <div class="stat"><b>2</b><span>side projects shipped</span></div>
+    </div>
+  </section>
+
+  <!-- BELIEFS -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow px">HOW I WORK</div>
+        <h2 class="section-title px">Four rules I apply to any project</h2>
+      </div>
+      <div class="beliefs-grid">
+        <div class="belief"><span class="num px">01</span><p>I decide with the information I have. I only wait when waiting costs less than being wrong.</p></div>
+        <div class="belief"><span class="num px">02</span><p>I execute before the plan is perfect. The market corrects faster than any spreadsheet.</p></div>
+        <div class="belief"><span class="num px">03</span><p>I measure everything I run. If there's no number behind it, I don't know if it's working.</p></div>
+        <div class="belief"><span class="num px">04</span><p>I use AI as an operational tool, not a talking point. I plug it in where it saves real time or money.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow px">SIDE PROJECTS</div>
+        <h2 class="section-title px">Two products I built from zero to launch</h2>
+        <p class="section-lede">Outside my main job, I keep building. Here's what I've shipped.</p>
+      </div>
+
+      <div class="project">
+        <div class="project-visual mimoso">
+          <span class="mono-tag px">2024</span>
+          🐾
+        </div>
+        <div class="project-body">
+          <div class="project-eyebrow px">BRAND &amp; E-COMMERCE</div>
+          <h3 class="project-title px">Mimoso</h3>
+          <p class="project-desc">
+            I founded Mimoso from zero: brand, product catalog, online store and launch. It's a D2C
+            e-commerce for premium dog accessories, in a market where most of the supply is generic and
+            low-quality. I took it from idea to sellable product on my own.
+          </p>
+          <div class="tag-row">
+            <span class="tag">BRANDING</span>
+            <span class="tag">D2C E-COMMERCE</span>
+            <span class="tag">0 → 1</span>
+          </div>
+          <a class="project-link" href="https://mimosobrand.com" target="_blank" rel="noopener">mimosobrand.com →</a>
+          <a class="project-link" href="https://instagram.com/mimosobrand" target="_blank" rel="noopener">@mimosobrand →</a>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-visual mercadona">
+          <span class="mono-tag px">2025</span>
+          🛒
+        </div>
+        <div class="project-body">
+          <div class="project-eyebrow px">APPLIED AI &amp; API</div>
+          <h3 class="project-title px">AI Nutritionist + Mercadona</h3>
+          <p class="project-desc">
+            I built the end-to-end integration with Mercadona's REST API — Spain's largest supermarket — so
+            an AI agent specialized in nutrition can recommend products and recipes and execute the online
+            purchase directly, without the user ever opening the cart.
+          </p>
+          <div class="tag-row">
+            <span class="tag">AI AGENTS</span>
+            <span class="tag">REST API</span>
+            <span class="tag">TYPESCRIPT · FASTIFY</span>
+            <span class="tag">SUPABASE</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY / CV -->
+  <section id="journey">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow px">JOURNEY</div>
+        <h2 class="section-title px">From analyzing 200 startups to founding my own department</h2>
+      </div>
+
+      <div class="story-intro">
+        <p>
+          I studied Business Administration and Law at Esade on an academic excellence scholarship, and spent
+          a semester at the Kelley School of Business (Indiana, USA) specializing in entrepreneurship,
+          finance and marketing.
+        </p>
+        <p>
+          I started as an investment analyst, evaluating 200+ startups across Pre-Seed, Seed and Series A. From
+          there I moved to Parlem Telecom, where in under a year I went from associate to Corporate Strategy
+          Director, led the acquisition of an SME and built the company's 2024-2027 strategic plan.
+        </p>
+        <p>
+          After a period advising another company on finance, I joined Permut AI as an SDR. Two months in, I
+          was promoted to found its Customer Experience department from scratch — today responsible for a
+          portfolio of 100+ clients. In parallel with every stage, I kept building Mimoso and the AI agent
+          integrated with Mercadona.
+        </p>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-date px">DEC 2025 — PRESENT</div>
+          <div class="tl-role">CX Founding Team</div>
+          <div class="tl-org">Permut AI (Conversational AI) · Barcelona</div>
+          <div class="tl-body">
+            Founded and lead the Customer Experience department from scratch. Scaled the client portfolio
+            from <strong>10 to 100+ brands (€500M+ combined revenue)</strong>, analyzing <strong>200,000+
+            AI-handled conversations</strong>. Sustain <strong>under 1% churn</strong> through proactive
+            account management and continuous performance monitoring, and improve agent resolution rates
+            through deep external-tool integrations and an iterative prompt-engineering process.
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date px">OCT — DEC 2025</div>
+          <div class="tl-role">SDR (Sales Development Representative)</div>
+          <div class="tl-org">Permut AI · Barcelona</div>
+          <div class="tl-body">
+            Prospected and qualified outbound leads, closing <strong>3 sales with an ACV of €15K+</strong>.
+            Promoted to CX Founding Team after 2 months for outstanding results.
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date px">FEB — JUL 2025</div>
+          <div class="tl-role">Controlling — Financial and Organization Advisor</div>
+          <div class="tl-org">GasN2itrogen · Barcelona</div>
+          <div class="tl-body">
+            Reported directly to the CFO on strategic matters and built the company's <strong>CRM</strong>
+            together with the Commercial Director, defining key operational processes.
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date px">JUN 2023 — MAY 2024</div>
+          <div class="tl-role">Corporate Strategy Director &amp; Head of Controlling</div>
+          <div class="tl-org">Parlem Telecom · Barcelona</div>
+          <div class="tl-body">
+            Led the <strong>acquisition of an SME</strong> (EV &lt;€1M, +€100K EBITDA). Built the
+            <strong>2024 Budget</strong> and the <strong>2024-2027 Strategic Plan</strong> for the company.
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date px">FEB — MAY 2023</div>
+          <div class="tl-role">Corporate Strategy Associate</div>
+          <div class="tl-org">Parlem Telecom · Barcelona</div>
+          <div class="tl-body">
+            Joined as Corporate Strategy Associate and was <strong>promoted to Director after 4
+            months</strong>, joining the C-Level team and the President's Advisory Board in under a year.
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date px">FEB 2022 — FEB 2023</div>
+          <div class="tl-role">Investment Analyst</div>
+          <div class="tl-org">Inveready Asset Management · Barcelona</div>
+          <div class="tl-body">
+            Analyzed <strong>200+ startups</strong> across Pre-Seed, Seed and Series A stages, leading the
+            analysis of 10+ of them. Optimized the investment analysis process across Airtable, Excel and
+            Notion, <strong>cutting time by over 80%</strong>.
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date px">JUN — AUG 2021</div>
+          <div class="tl-role">Deal Scouter Analyst</div>
+          <div class="tl-org">Your Amazing Brand Amplifier · Barcelona</div>
+          <div class="tl-body">
+            Analyzed 100+ Amazon brands, adding 10 prospects and cutting review-analysis time by 50%.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREDENTIALS -->
+  <section>
+    <div class="wrap">
+      <div class="eyebrow px" style="margin-bottom:24px;">EDUCATION &amp; LANGUAGES</div>
+      <div class="creds-grid">
+        <div class="cred"><b>Esade Business &amp; Law School</b><span>Double Degree in Business Admin. and Law · Esade Talent Scholarship (90%)</span></div>
+        <div class="cred"><b>Kelley School of Business</b><span>Indiana University — Entrepreneurship, Finance and Marketing</span></div>
+        <div class="cred"><b>The Power MBA</b><span>The Power Ecommerce</span></div>
+        <div class="cred"><b>King's College London</b><span>International and European Law</span></div>
+        <div class="cred"><b>Languages</b><span>Spanish · Catalan · English · French</span></div>
+        <div class="cred"><b>Tools</b><span>Prompt Engineering · Excel · Notion · Airtable · HTML/CSS</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2 class="px">Let's talk.</h2>
+      <p class="section-lede" style="max-width:520px;">Open to talking strategy, AI applied to business, or the two projects I run in parallel.</p>
+      <div class="contact-row">
+        <a class="btn primary px" href="mailto:michelsolrey@gmail.com">MICHELSOLREY@GMAIL.COM</a>
+        <a class="btn ghost px" href="https://linkedin.com/in/michelsolerreyes" target="_blank" rel="noopener">LINKEDIN →</a>
+        <a class="btn ghost px" href="tel:+34664796223">+34 664 796 223</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 MICHEL SOLER REYES · BARCELONA</span>
+    <span>michelsolrey@gmail.com</span>
+  </div>
+</footer>
+
+</body>
+</html>
