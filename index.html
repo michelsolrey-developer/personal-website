@@ -236,6 +236,39 @@
   .link:hover .arr{transform:translateX(4px);}
   .link .arr{transition:transform .25s var(--ease);}
 
+  /* ---------- CESTA AI showcase: three screens assemble as you scroll ---------- */
+  .cesta{display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:clamp(36px, 5vw, 72px); align-items:center;
+    background:var(--card); border-radius:32px; padding:clamp(28px, 4vw, 56px); box-shadow:0 1px 0 var(--line), 0 30px 60px -44px rgba(20,20,22,.4);
+    margin-bottom:22px; overflow:hidden;}
+  .cesta h3{margin-top:12px; font-size:clamp(30px, 3.6vw, 46px); line-height:1.04; letter-spacing:-.035em; font-weight:800;}
+  .cesta h3 .serif{display:block; color:var(--accent);}
+  .cesta-copy > p{margin-top:18px; color:var(--dim); font-size:17.5px;}
+  .cesta-steps{list-style:none; margin-top:26px; display:grid; gap:14px;}
+  .cesta-steps li{display:grid; grid-template-columns:34px 1fr; gap:12px; align-items:start; font-size:16.5px; color:var(--ink-2);}
+  .cesta-steps b{font-size:13px; font-weight:800; letter-spacing:.08em; color:var(--accent); padding-top:3px;}
+  .cesta-steps strong{color:var(--ink); font-weight:700;}
+  .cesta .tags{margin-top:24px;}
+
+  .cesta-visual{--s1:clamp(0, calc(var(--q,0) * 3), 1); --s2:clamp(0, calc(var(--q,0) * 3 - .7), 1); --s3:clamp(0, calc(var(--q,0) * 3 - 1.4), 1);
+    position:relative; aspect-ratio:1.2/1; min-height:300px;}
+  .shot{position:absolute; margin:0; border-radius:14px; overflow:hidden; background:#f4f3ef;
+    box-shadow:0 0 0 1px rgba(20,20,22,.07), 0 30px 60px -30px rgba(20,20,22,.45); will-change:transform,opacity;}
+  .shot img{display:block; width:100%; height:auto;}
+  .shot-login{width:34%; left:0; top:4%; z-index:1; border-radius:16px;
+    opacity:var(--s1); transform:translateY(calc((1 - var(--s1)) * 60px)) rotate(calc(-4deg + var(--s1) * 2deg));}
+  .shot-desk{width:84%; right:0; top:14%; z-index:2; border-radius:12px;
+    opacity:var(--s2); transform:perspective(1400px) rotateY(calc((1 - var(--s2)) * -16deg)) translateX(calc((1 - var(--s2)) * 70px)) scale(calc(.94 + var(--s2) * .06));}
+  .shot-desk .chrome{padding:8px 12px; gap:6px;}
+  .shot-desk .chrome i{width:9px; height:9px;}
+  .shot-desk .chrome .url{font-size:11px; padding:3px 10px; margin-left:8px;}
+  .shot-phone{width:23%; right:4%; bottom:-2%; z-index:3; border-radius:26px; padding:6px; background:var(--ink);
+    opacity:var(--s3); transform:translateY(calc((1 - var(--s3)) * 120px));}
+  .shot-phone img{border-radius:21px;}
+
+  .proj-wide{flex-direction:row; align-items:stretch;}
+  .proj-wide .proj-art{flex:0 0 42%; aspect-ratio:auto; min-height:300px;}
+  .proj-wide .proj-body{align-self:center;}
+
   /* ---------- JOURNEY ---------- */
   .journey{display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:clamp(36px, 6vw, 90px);}
   .journey-intro{position:sticky; top:110px; align-self:start;}
@@ -302,6 +335,14 @@
     .src em{display:none;}
     .src.extra{display:none;}
     .rail .wrap{gap:6px;}
+    .cesta{grid-template-columns:1fr; border-radius:26px;}
+    .cesta-visual{order:-1; aspect-ratio:1.25/1; min-height:0;}
+    .shot-login{display:none;}
+    .shot-desk{width:94%; left:0; right:auto; top:0;}
+    .shot-phone{width:30%; right:0; bottom:0; border-radius:20px; padding:4px;}
+    .shot-phone img{border-radius:16px;}
+    .proj-wide{flex-direction:column;}
+    .proj-wide .proj-art{flex:none; aspect-ratio:16/10; min-height:0;}
   }
   @media (max-width: 560px){
     .wrap{padding:0 20px;}
@@ -332,6 +373,7 @@
     .mod{opacity:1; transform:none;}
     .typed{max-width:30ch; border-right:0;}
     .src .tick{transform:scale(1);}
+    .shot{opacity:1; transform:none;}
   }
 </style>
 </head>
@@ -495,29 +537,40 @@
         <div class="eyebrow" data-reveal>More things I've built</div>
         <h2 class="title" data-reveal style="--d:.08s">From zero to launch, <span class="serif">on the side.</span></h2>
       </div>
-      <div class="projects">
-        <article class="proj" data-reveal data-parallax>
-          <div class="proj-art art-mimoso"><span class="year">2024</span><span class="glyph">Mimoso</span></div>
-          <div class="proj-body">
-            <div class="eyebrow">Brand &amp; e-commerce</div>
-            <h3>Mimoso</h3>
-            <p>A D2C store for premium dog accessories, in a market full of generic, low-quality supply. Brand, catalog, store and launch: from idea to sellable product, on my own.</p>
-            <div class="tags"><span class="tag">Branding</span><span class="tag">D2C e-commerce</span><span class="tag">0 → 1</span></div>
-            <div class="proj-links">
-              <a class="link" href="https://instagram.com/mimosobrand" target="_blank" rel="noopener">@mimosobrand <span class="arr">→</span></a>
-            </div>
+      <article class="cesta" id="cesta" data-scrub>
+        <div class="cesta-copy">
+          <div class="eyebrow" data-reveal>Applied AI · Mercadona</div>
+          <h3 data-reveal style="--d:.06s">Cesta AI. <span class="serif">Say what you need. It does the shopping.</span></h3>
+          <p data-reveal style="--d:.12s">An AI agent that does your supermarket shop. You write it the way you'd say it (“paella for 6”, “breakfast basics”) and the agent turns it into products from Mercadona, Spain's largest supermarket, fills the cart and checks out, without you ever opening it.</p>
+          <ol class="cesta-steps">
+            <li data-reveal style="--d:.18s"><b>01</b><span><strong>Sign in</strong> with email or Google; your supermarket credentials are stored encrypted (AES-256).</span></li>
+            <li data-reveal style="--d:.24s"><b>02</b><span><strong>Ask in plain language</strong>, or start from a saved list like “Weekly shop”.</span></li>
+            <li data-reveal style="--d:.3s"><b>03</b><span><strong>The agent shops</strong>: Claude picks the products, a task queue builds the Mercadona cart and completes the purchase.</span></li>
+          </ol>
+          <div class="tags" data-reveal style="--d:.36s"><span class="tag">Claude Sonnet</span><span class="tag">TypeScript · Fastify</span><span class="tag">Supabase (EU) · Auth</span><span class="tag">Redis · BullMQ</span><span class="tag">React</span></div>
+        </div>
+        <div class="cesta-visual" aria-label="Cesta AI screens: sign-in, the desktop app and the mobile app">
+          <figure class="shot shot-login"><img src="assets/cesta/login.webp" width="432" height="604" alt="Cesta AI sign-in: email and password, or continue with Google." loading="lazy" decoding="async"></figure>
+          <figure class="shot shot-desk">
+            <div class="chrome"><i></i><i></i><i></i><span class="url">cesta ai · nueva compra</span></div>
+            <img src="assets/cesta/app-desktop.webp" width="1280" height="800" alt="Cesta AI desktop app: saved lists on the left and a prompt asking “What do you need today?” with suggestions like Paella for 6." loading="lazy" decoding="async">
+          </figure>
+          <figure class="shot shot-phone"><img src="assets/cesta/app-mobile.webp" width="390" height="844" alt="Cesta AI on a phone: the same shopping prompt and quick suggestions." loading="lazy" decoding="async"></figure>
+        </div>
+      </article>
+
+      <article class="proj proj-wide" data-reveal data-parallax>
+        <div class="proj-art art-mimoso"><span class="year">2024</span><span class="glyph">Mimoso</span></div>
+        <div class="proj-body">
+          <div class="eyebrow">Brand &amp; e-commerce</div>
+          <h3>Mimoso</h3>
+          <p>A D2C store for premium dog accessories, in a market full of generic, low-quality supply. Brand, catalog, store and launch: from idea to sellable product, on my own.</p>
+          <div class="tags"><span class="tag">Branding</span><span class="tag">D2C e-commerce</span><span class="tag">0 → 1</span></div>
+          <div class="proj-links">
+            <a class="link" href="https://instagram.com/mimosobrand" target="_blank" rel="noopener">@mimosobrand <span class="arr">→</span></a>
           </div>
-        </article>
-        <article class="proj" data-reveal data-parallax style="--d:.12s">
-          <div class="proj-art art-cesta"><span class="year">2025</span><span class="glyph">Cesta</span></div>
-          <div class="proj-body">
-            <div class="eyebrow">Applied AI &amp; API</div>
-            <h3>AI Nutritionist + Mercadona</h3>
-            <p>An end-to-end integration with the REST API of Mercadona, Spain's largest supermarket, so an AI nutrition agent can recommend products and recipes and complete the purchase, without the user opening the cart.</p>
-            <div class="tags"><span class="tag">AI agents</span><span class="tag">REST API</span><span class="tag">TypeScript · Fastify</span><span class="tag">Supabase</span></div>
-          </div>
-        </article>
-      </div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -643,6 +696,7 @@
   const device = document.getElementById('device');
   const timeline = document.getElementById('timeline');
   const parallax = [...document.querySelectorAll('[data-parallax]')];
+  const scrubs = [...document.querySelectorAll('[data-scrub] .cesta-visual')];
   const nights = [...document.querySelectorAll('.night')];
   let vh = innerHeight, metrics = [];
 
@@ -688,6 +742,10 @@
     parallax.forEach(el => {
       const r = el.getBoundingClientRect();
       el.style.setProperty('--q', clamp((vh - r.top) / (vh + r.height)).toFixed(3));
+    });
+    scrubs.forEach(el => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--q', clamp((vh * .95 - r.top) / (vh * .8)).toFixed(3));
     });
   };
 
