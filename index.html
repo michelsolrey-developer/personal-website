@@ -287,6 +287,9 @@
   .pc-body h3{margin-top:10px; font-size:18px; font-weight:800; letter-spacing:-.015em;}
   .pc-role{margin-top:2px; font-size:14.5px; color:var(--ink-2);}
   .pc-meta{margin-top:4px; font-size:13.5px; color:#66645d; word-break:break-word;}
+  .pc-stats{margin-top:4px; font-size:13.5px; font-weight:700; color:#0a66c2;}
+  .pc-verified{display:inline-grid; vertical-align:-2px; color:#56575c;}
+  .pc-verified svg{width:17px; height:17px;}
   .pc-actions{margin-top:14px; display:flex; gap:8px; flex-wrap:wrap;}
   .pc-actions a, .pc-actions button{font:inherit; font-size:14px; font-weight:700; border-radius:999px; padding:8px 16px; cursor:pointer; border:0; transition:background .2s, color .2s;}
   .pc-actions .p{background:var(--accent); color:#fff;}
@@ -763,7 +766,7 @@
         <a class="chip-btn" href="mailto:michelsolrey@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>michelsolrey@gmail.com</a>
         <button class="chip-btn" type="button" data-card="call" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Book a call</button>
         <a class="chip-btn" href="tel:+34664796223"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4-2 1.4a12 12 0 0 0 6.5 6.5l1.4-2 4 1.4v2.6a2 2 0 0 1-2.1 2A16 16 0 0 1 4.5 5.6a2 2 0 0 1 2.1-2.1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>+34 664 796 223</a>
-        <a class="chip-btn" href="https://www.linkedin.com/in/michelsolerreyes/" target="_blank" rel="noopener"><span class="li-mark" aria-hidden="true">in</span>LinkedIn</a>
+        <button class="chip-btn" type="button" data-card="linkedin" aria-haspopup="dialog" aria-expanded="false"><span class="li-mark" aria-hidden="true">in</span>LinkedIn</button>
         <button class="chip-btn" type="button" data-card="github" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-1.97c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>GitHub</button>
       </div>
     </div>
@@ -788,6 +791,7 @@
     <h3 id="pc-name"></h3>
     <p class="pc-role" id="pc-role"></p>
     <p class="pc-meta" id="pc-meta"></p>
+    <p class="pc-stats" id="pc-stats" hidden></p>
     <div class="pc-actions" id="pc-actions"></div>
   </div>
 </div>
@@ -844,6 +848,7 @@
      Email, phone and LinkedIn are plain links. If GitHub's data can't be loaded, its button just opens the profile. */
   const ICON = {
     call: '<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    linkedin: '<span class="li-mark">in</span>',
     github: document.querySelector('[data-card="github"] svg').outerHTML
   };
   const GH_USER = 'michelsolrey-developer', GH_URL = 'https://github.com/' + GH_USER;
@@ -852,6 +857,10 @@
     call: { band: 'linear-gradient(120deg,#d4ecdf,#86c3a2)', avatar: 'https://lh3.googleusercontent.com/a-/ALV-UjVbKxnpNOrdJY7JWW1o8S98dQrVC6hg1iSH-3AUW_4xIud2_tkV=s256',
       name: 'Reunión con Michel', role: 'Google Calendar · booking page', meta: 'Pick a free slot; the invite arrives by email.',
       actions: [['a', 'See available times', 'https://calendar.app.google/J8XtzDb8rC8oUycr6', 'p', true]] },
+    /* from Michel's LinkedIn profile (screenshot he provided on 2026-12-01). LinkedIn blocks automatic reads, so update by hand. */
+    linkedin: { bandImg: 'assets/linkedin/banner.webp', avatar: 'assets/linkedin/avatar.webp', name: 'Michel Soler Reyes', verified: true,
+      role: 'CX Permut | Scaling Customer Engagement with Permut', meta: 'Barcelona, Catalonia, Spain · ESADE Business &amp; Law School'.replace('&amp;', '&'),
+      stats: '2,371 followers · 500+ connections', actions: [['a', 'View profile', 'https://www.linkedin.com/in/michelsolerreyes/', 'p', true]] },
     github: null /* filled from api.github.com below */
   };
   const ghBtn = document.querySelector('[data-card="github"]');
@@ -868,6 +877,7 @@
     } catch { ghFallback(); }
   })();
   const card = document.getElementById('pcard'), backdrop = document.getElementById('pc-backdrop');
+  const pcStats = document.getElementById('pc-stats');
   const pcIc = document.getElementById('pc-ic'), pcAv = document.getElementById('pc-av'), pcName = document.getElementById('pc-name'), pcRole = document.getElementById('pc-role'), pcMeta = document.getElementById('pc-meta'), pcActions = document.getElementById('pc-actions');
   const isSheet = () => matchMedia('(max-width: 700px)').matches;
   let current = null, hideTimer = null, showTimer = null;
@@ -876,6 +886,9 @@
     const c = CARDS[key];
     card.style.setProperty('--band', c.band);
     pcIc.innerHTML = ICON[key]; pcName.textContent = c.name; pcRole.textContent = c.role; pcMeta.textContent = c.meta; pcMeta.hidden = !c.meta;
+    pcStats.textContent = c.stats || ''; pcStats.hidden = !c.stats;
+    card.style.setProperty('--band', c.bandImg ? 'url(' + c.bandImg + ') center / cover no-repeat, #f6f5f3' : c.band);
+    if (c.verified) { const v = document.createElement('span'); v.className = 'pc-verified'; v.title = 'Verified on LinkedIn'; v.innerHTML = '<svg viewBox="0 0 24 24" aria-label="Verified"><path d="M12 2.5 19.5 5.5v6c0 4.6-3.2 8.6-7.5 10-4.3-1.4-7.5-5.4-7.5-10v-6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.6 12 2.4 2.4 4.4-4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'; pcName.append(' ', v); }
     pcAv.innerHTML = ''; const img = new Image(); img.src = c.avatar; img.alt = ''; img.referrerPolicy = 'no-referrer'; pcAv.append(img);
     pcActions.innerHTML = '';
     c.actions.forEach(([kind, label, value, style, external]) => {
@@ -905,7 +918,7 @@
     current = btn; fill(btn.dataset.card);
     card.hidden = false; card.setAttribute('aria-modal', isSheet() ? 'true' : 'false');
     backdrop.hidden = !isSheet();
-    place(btn); requestAnimationFrame(() => card.classList.add('open'));
+    place(btn); void card.offsetWidth; card.classList.add('open');
     btn.setAttribute('aria-expanded', 'true');
     if (focus) (pcActions.querySelector('a,button') || card).focus();
   };
